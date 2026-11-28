@@ -2,12 +2,14 @@ import type { Metadata } from 'next';
 import { Geist, Geist_Mono } from 'next/font/google';
 import '../globals.css';
 import { cn } from '@/lib/utils';
-import { hasLocale, NextIntlClientProvider } from 'next-intl';
+import { NextIntlClientProvider } from 'next-intl';
 import { routing } from '@/i18n/routing';
-import { NavBar } from '@/components/navbar';
+import { getCurrentLocale } from '@/i18n/locale';
 import { ThemeProvider } from '@/components/themeProvider';
-import { getLocale } from 'next-intl/server';
-import { notFound } from 'next/navigation';
+import { getExperienceData, getProjectsData } from '@/features/loader';
+import { buildExplorerTree } from '@/features/ide/explorerEntries';
+import { IdeShell } from '@/features/ide/ideShell';
+import { Suspense } from 'react';
 
 interface StaticParams {
   locale: (typeof routing.locales)[number];
@@ -37,11 +39,12 @@ export const metadata: Metadata = {
 export default async function RootLayout({
   children,
 }: LayoutProps<'/[locale]'>) {
-  const locale = await getLocale();
-
-  if (!hasLocale(routing.locales, locale)) {
-    notFound();
-  }
+  const locale = await getCurrentLocale();
+  const [experience, projects] = await Promise.all([
+    getExperienceData(locale),
+    getProjectsData(locale),
+  ]);
+  const explorerTree = buildExplorerTree({ experience, projects });
 
   return (
     <html
@@ -55,11 +58,12 @@ export default async function RootLayout({
         geistHeading.variable
       )}
     >
-      <body className="flex min-h-full flex-col">
+      <body className="flex min-h-dvh flex-col">
         <NextIntlClientProvider>
           <ThemeProvider>
-            <NavBar />
-            {children}
+            <IdeShell tree={explorerTree}>
+              <Suspense>{children}</Suspense>
+            </IdeShell>
           </ThemeProvider>
         </NextIntlClientProvider>
       </body>

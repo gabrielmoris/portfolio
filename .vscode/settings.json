@@ -1,0 +1,12 @@
+{
+  "files.associations": { "*.css": "tailwindcss" },
+  "workbench.colorCustomizations": {
+    "activityBar.background": "#0a082a",
+    "titleBar.activeBackground": "#0a082a",
+    "titleBar.activeForeground": "#97b5f2"
+  },
+  "i18n-ally.localesPaths": ["messages", "src/i18n"],
+  "i18n-ally.keystyle": "nested",
+  "i18n-ally.extract.autoDetect": false,
+  "i18n-ally.sourceLanguage": "es"
+}

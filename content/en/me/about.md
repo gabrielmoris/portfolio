@@ -1,6 +1,6 @@
 ---
 title: About me
-name: Gabriel Chamorro Moris
+name: Gabriel C. Moris
 headline: Software engineer building AI-first web products
 location: Frankfurt, Germany # TODO: confirm
 photo:
@@ -10,7 +10,6 @@ links:
   github: https://github.com/gabrielmoris
   linkedin: https://www.linkedin.com/in/gabrielcmoris/
   gitlab: https://gitlab.com/gabrielcmoris
-  web: https://www.gabrielcmoris.com
 order: 1
 lang: en
 ---

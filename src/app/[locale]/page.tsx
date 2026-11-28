@@ -1,11 +1,10 @@
-import { useTranslations } from 'next-intl';
+import { getMeData } from '@/features/loader';
+import { ReadmeSection } from '@/features/showcase/readmeSection';
+import { getCurrentLocale } from '@/i18n/locale';
 
-export default function Home() {
-  const t = useTranslations('HomePage');
+export default async function Home() {
+  const locale = await getCurrentLocale();
+  const { about } = await getMeData(locale);
 
-  return (
-    <div className="flex flex-1 flex-col items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <h1>{t('title')}</h1>
-    </div>
-  );
+  return <ReadmeSection about={about} />;
 }

@@ -10,7 +10,6 @@ links:
   github: https://github.com/gabrielmoris
   linkedin: https://www.linkedin.com/in/gabrielcmoris/
   gitlab: https://gitlab.com/gabrielcmoris
-  web: https://www.gabrielcmoris.com
 order: 1
 lang: de
 ---

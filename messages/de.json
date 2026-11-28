@@ -1,5 +1,36 @@
 {
-  "HomePage": {
-    "title": "Willkommen"
+  "Ide": {
+    "skipToContent": "Zum Inhalt springen",
+    "explorer": "Explorer",
+    "toggleExplorer": "Explorer ein- oder ausblenden",
+    "openFiles": "Geöffnete Dateien",
+    "closeTab": "{file} schließen",
+    "language": "Sprache"
+  },
+  "Readme": {
+    "viewProjects": "Projekte ansehen",
+    "aboutMe": "Über mich"
+  },
+  "Projects": {
+    "title": "Projekte",
+    "featured": "Hervorgehoben"
+  },
+  "Project": {
+    "links": {
+      "live": "Live-Seite",
+      "repo": "Repository",
+      "repoAndroid": "Android-Repository",
+      "android": "Google Play",
+      "ios": "App Store"
+    }
+  },
+  "Experience": {
+    "present": "heute",
+    "employment": {
+      "full-time": "Vollzeit",
+      "part-time": "Teilzeit",
+      "internship": "Praktikum",
+      "freelance": "Freiberuflich"
+    }
   }
 }
