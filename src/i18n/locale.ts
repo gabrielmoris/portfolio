@@ -13,3 +13,9 @@ export const getCurrentLocale = async (): Promise<Locale> => {
 
   return locale;
 };
+
+export const ogLocales: Record<Locale, string> = {
+  en: 'en_US',
+  de: 'de_DE',
+  es: 'es_ES',
+};

@@ -9,8 +9,9 @@ import * as images from '@/content/images';
 import { getProjectData, getProjectsData } from '@/features/loader';
 import { FileView, TechList } from '@/features/showcase/fileView';
 import { MarkdownBody } from '@/features/showcase/markdownBody';
-import { getCurrentLocale } from '@/i18n/locale';
+import { getCurrentLocale, ogLocales } from '@/i18n/locale';
 import { routing } from '@/i18n/routing';
+import type { Metadata } from 'next';
 
 export async function generateStaticParams() {
   const locale = await rootLocale();
@@ -18,6 +19,46 @@ export async function generateStaticParams() {
 
   const projects = await getProjectsData(locale);
   return projects.map(({ slug }) => ({ slug }));
+}
+
+export async function generateMetadata({
+  params,
+}: PageProps<'/[locale]/projects/[slug]'>): Promise<Metadata> {
+  const { slug } = await params;
+  const locale = await getCurrentLocale();
+
+  const project = await getProjectData(locale, slug);
+
+  if (!project) notFound();
+
+  const coverImages = () => {
+    if (!project.cover) return {};
+    const coverImage = images[project.cover.image];
+    return {
+      images: [
+        {
+          url: coverImage.src,
+          width: coverImage.width,
+          height: coverImage.height,
+          alt: project.cover.alt,
+        },
+      ],
+    };
+  };
+
+  return {
+    title: project.title,
+    description: project.summary,
+    openGraph: {
+      title: project.title,
+      description: project.summary,
+      url: `/${locale}/projects/${project.slug}`,
+      siteName: 'Gabriel C. Moris',
+      ...coverImages(),
+      locale: ogLocales[locale],
+      type: 'website',
+    },
+  };
 }
 
 export default async function ProjectPage({
